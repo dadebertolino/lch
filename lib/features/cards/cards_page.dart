@@ -9,9 +9,10 @@ import 'card_show_page.dart';
 import 'scan_page.dart';
 
 class CardsPage extends StatefulWidget {
-  const CardsPage({super.key, required this.repository});
+  const CardsPage({super.key, required this.repository, this.navigation});
 
   final CardRepository repository;
+  final Widget? navigation;
 
   @override
   State<CardsPage> createState() => _CardsPageState();
@@ -76,6 +77,7 @@ class _CardsPageState extends State<CardsPage> {
             ),
           ],
         ),
+        bottomNavigationBar: widget.navigation,
         floatingActionButton: FloatingActionButton.extended(
           onPressed: _add,
           icon: const Icon(Icons.add),

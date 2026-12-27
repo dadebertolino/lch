@@ -2,25 +2,34 @@
 
 # LCH
 
-**Tutte le tessere fedeltà nel telefono, pronte da mostrare in cassa.**
+**Tessere fedeltà pronte da mostrare in cassa e lista della spesa, nella stessa app.**
 Codice pubblico e app gratuita. Uso commerciale vietato ([PolyForm Noncommercial 1.0.0](LICENSE.md)).
 
-*Keep your loyalty cards on your phone and show them at the checkout. Free, source-available, commercial use prohibited. Fully offline: no account, no ads, no data collection. Interface in Italian.*
+*Loyalty cards ready for the checkout and a shopping list, in one app. Free, source-available, commercial use prohibited. Fully offline: no account, no ads, no data collection. Interface in Italian.*
 
 > L'app è in sviluppo e non è ancora sugli store.
 
 ## Funzionalità
 
+### Tessere
+
 - **Aggiunta con la fotocamera o a mano**: legge i codici a barre e i codici 2D più diffusi (EAN, UPC, Code 128, Code 39, ITF, Codabar, DataBar, QR, PDF417, Aztec, Data Matrix). Se scrivi il numero, l'app propone il tipo di codice e mostra l'anteprima.
 - **Pronta per la cassa**: codice a tutta larghezza, nero su bianco anche con il tema scuro, luminosità al massimo e schermo sempre acceso.
 - **Elenco ordinato**: colori, note, preferite in cima e ricerca quando le tessere sono almeno otto.
 
-In arrivo: la lista della spesa, con un catalogo di prodotti italiani già diviso per categoria.
+### Lista della spesa
+
+- **Catalogo italiano già pronto**: si cerca, si sfoglia per categoria o si scrive un prodotto nuovo, che l'app ricorda per le volte successive.
+- **Divisa per categoria**: i prodotti presi scendono in fondo, sotto "Nel carrello". A fine spesa si tolgono, o si rimettono tutti da prendere per riusare la lista.
+- **Inizia spesa**: al supermercato la lista passa a righe grandi, con lo schermo sempre acceso e il conto dei prodotti presi.
+- **Una nota libera** per ogni lista.
+- **Più liste**, per esempio una per il supermercato e una per la ferramenta.
+- **Condivisione come testo**, con l'app che preferisci. È una copia: le modifiche successive non si sincronizzano.
 
 ## Privacy
 
 - **Nessun account, nessuna pubblicità, nessuna raccolta dati.** L'app non si collega a Internet: su Android la versione pubblicata non ha nemmeno il permesso per farlo.
-- **Le tessere restano sul dispositivo**, in un database locale. Può copiarle solo il backup del telefono (iCloud o Google), se è attivo.
+- **Tessere e liste restano sul dispositivo**, in un database locale. Ne escono solo se condividi una lista, o con il backup del telefono (iCloud o Google) se è attivo.
 - **La fotocamera serve solo a leggere i codici**: nessuna immagine viene salvata. È l'unico permesso richiesto.
 - **Si può verificare**: a ogni modifica, [`tool/check_denylist.sh`](tool/check_denylist.sh) blocca la build se tra le dipendenze compare un pacchetto noto di tracciamento o pubblicità.
 
@@ -42,10 +51,11 @@ Per iOS, apri `ios/Runner.xcworkspace` e imposta il tuo team di firma. La build 
 ```
 lib/
   core/          tema, colori delle tessere, dati dell'app
-  data/          database sqflite e archivio delle tessere
-  domain/        modello della tessera e del suo codice
+  data/          database sqflite, archivio di tessere e liste
+  domain/        modelli di tessere, liste e catalogo prodotti
   features/
     cards/       elenco, scansione, modifica e visualizzazione in cassa
+    shopping/    lista della spesa, aggiunta e modifica dei prodotti
     info/        pagina Info
 ```
 

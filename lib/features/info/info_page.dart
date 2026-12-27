@@ -85,17 +85,18 @@ class InfoPage extends StatelessWidget {
             const Padding(
               padding: EdgeInsets.fromLTRB(16, 16, 16, 0),
               child: Text(
-                'Tutte le tessere fedeltà nel telefono, pronte da mostrare in '
-                'cassa. Gratuita e senza acquisti in-app.',
+                'Le tessere fedeltà pronte da mostrare in cassa e la lista '
+                'della spesa, sempre con te. Gratuita e senza acquisti in-app.',
                 textAlign: TextAlign.center,
               ),
             ),
             section('Privacy'),
             const ListTile(
               leading: Icon(Icons.phone_iphone),
-              title: Text('Le tessere restano sul dispositivo'),
+              title: Text('Tessere e liste restano sul dispositivo'),
               subtitle: Text(
-                'Può copiarle solo il backup del telefono, se lo hai attivato.',
+                'Escono solo se condividi una lista, o con il backup del '
+                'telefono se lo hai attivato.',
               ),
             ),
             const ListTile(

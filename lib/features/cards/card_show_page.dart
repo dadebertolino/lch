@@ -1,10 +1,8 @@
 import 'dart:async';
 
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:screen_brightness/screen_brightness.dart';
-import 'package:wakelock_plus/wakelock_plus.dart';
 
+import '../../core/screen.dart';
 import '../../core/theme.dart';
 import '../../data/card_repository.dart';
 import '../../domain/loyalty_card.dart';
@@ -30,33 +28,15 @@ class _CardShowPageState extends State<CardShowPage> {
   @override
   void initState() {
     super.initState();
-    unawaited(
-      _quietly(
-        () => ScreenBrightness.instance.setApplicationScreenBrightness(1),
-      ),
-    );
-    unawaited(_quietly(WakelockPlus.enable));
+    unawaited(Screen.brighten());
+    unawaited(Screen.keepOn(true));
   }
 
   @override
   void dispose() {
-    unawaited(
-      _quietly(ScreenBrightness.instance.resetApplicationScreenBrightness),
-    );
-    unawaited(_quietly(WakelockPlus.disable));
+    unawaited(Screen.resetBrightness());
+    unawaited(Screen.keepOn(false));
     super.dispose();
-  }
-
-  /// Luminosità e schermo acceso sono comodità: se il dispositivo non le
-  /// consente, la tessera si mostra lo stesso.
-  Future<void> _quietly(Future<void> Function() action) async {
-    try {
-      await action();
-    } on PlatformException catch (e) {
-      debugPrint('Schermo: ${e.code}');
-    } on MissingPluginException {
-      debugPrint('Schermo: funzione non disponibile');
-    }
   }
 
   Future<void> _delete(LoyaltyCard card) async {

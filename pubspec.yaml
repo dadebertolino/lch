@@ -41,6 +41,7 @@ dependencies:
   screen_brightness: ^2.1.12
   wakelock_plus: ^1.8.2
   url_launcher: ^6.3.3
+  share_plus: ^13.3.1
 
 dev_dependencies:
   flutter_test:

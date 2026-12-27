@@ -1,8 +1,12 @@
+import 'dart:io';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_zxing/scanner.dart';
 import 'package:lch/data/app_database.dart';
 import 'package:lch/data/card_repository.dart';
+import 'package:lch/data/shopping_repository.dart';
+import 'package:lch/domain/catalog.dart';
 import 'package:lch/domain/loyalty_card.dart';
 import 'package:lch/features/cards/card_edit_page.dart';
 import 'package:lch/main.dart';
@@ -12,6 +16,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 void main() {
   late Database db;
   late CardRepository repository;
+  late ShoppingRepository shopping;
 
   // Il motore dei codici è condiviso: avviato dentro un testWidgets resterebbe
   // legato al suo tempo finto e non risponderebbe ai test successivi.
@@ -24,6 +29,11 @@ void main() {
       path: inMemoryDatabasePath,
     );
     repository = CardRepository(db);
+    shopping = ShoppingRepository(
+      db,
+      Catalog.parse(File('assets/catalogo_it.json').readAsStringSync()),
+    );
+    await shopping.load();
   });
   tearDown(() => db.close());
 
@@ -51,7 +61,7 @@ void main() {
   );
 
   testWidgets('senza tessere spiega come iniziare', (tester) async {
-    await tester.pumpWidget(LchApp(repository: repository));
+    await tester.pumpWidget(LchApp(cards: repository, shopping: shopping));
     await tester.pump();
     expect(find.text('Nessuna tessera'), findsOneWidget);
     expect(find.text('Aggiungi'), findsOneWidget);
@@ -59,7 +69,7 @@ void main() {
 
   testWidgets('apre, segna preferita ed elimina una tessera', (tester) async {
     await add(tester, 'Bottega');
-    await tester.pumpWidget(LchApp(repository: repository));
+    await tester.pumpWidget(LchApp(cards: repository, shopping: shopping));
     await tester.pump();
     await tester.tap(find.text('Bottega'));
     await settle(tester);
@@ -122,7 +132,7 @@ void main() {
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await add(tester, 'Supermercato con un nome molto lungo');
-    await tester.pumpWidget(LchApp(repository: repository));
+    await tester.pumpWidget(LchApp(cards: repository, shopping: shopping));
     await tester.pump();
     expect(tester.takeException(), isNull);
     await tester.tap(find.textContaining('Supermercato'));
@@ -145,7 +155,7 @@ void main() {
       },
     );
     await add(tester, 'Bottega');
-    await tester.pumpWidget(LchApp(repository: repository));
+    await tester.pumpWidget(LchApp(cards: repository, shopping: shopping));
     await tester.pump();
     await tester.tap(find.text('Bottega'));
     await settle(tester);
@@ -166,7 +176,9 @@ void main() {
       (const Size(844, 390), 0.3),
     ]) {
       tester.view.physicalSize = size * 3;
-      await tester.pumpWidget(LchApp(key: UniqueKey(), repository: repository));
+      await tester.pumpWidget(
+        LchApp(key: UniqueKey(), cards: repository, shopping: shopping),
+      );
       await tester.pump();
       await tester.tap(find.text('Bottega'));
       await settle(tester);
