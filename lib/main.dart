@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'core/app_info.dart';
 import 'core/theme.dart';
 import 'data/app_database.dart';
 import 'data/card_repository.dart';
@@ -19,7 +20,7 @@ class LchApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: 'LCH',
+    title: appName,
     theme: appTheme(Brightness.light),
     darkTheme: appTheme(Brightness.dark),
     localizationsDelegates: GlobalMaterialLocalizations.delegates,

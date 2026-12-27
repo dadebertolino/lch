@@ -40,6 +40,7 @@ dependencies:
   path: ^1.9.1
   screen_brightness: ^2.1.12
   wakelock_plus: ^1.8.2
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   flutter_test:
@@ -52,6 +53,7 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
   sqflite_common_ffi: ^2.4.8
+  flutter_launcher_icons: ^0.14.4
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -66,6 +68,7 @@ flutter:
   
   assets:
   - assets/catalogo_it.json
+  - assets/branding/icon.png
 
   # To add assets to your application, add an assets section, like this:
   # assets:
@@ -97,3 +100,15 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+# Icona: python3 tool/build_icon.py && dart run flutter_launcher_icons
+# Poi: git checkout ios/Runner.xcodeproj (il generatore ne altera un valore).
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: assets/branding/icon.png
+  remove_alpha_ios: true
+  adaptive_icon_background: "#1565C0"
+  adaptive_icon_foreground: assets/branding/icon_adaptive_fg.png
+  adaptive_icon_foreground_inset: 0
+  adaptive_icon_monochrome: assets/branding/icon_monochrome.png

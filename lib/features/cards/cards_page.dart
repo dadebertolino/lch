@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme.dart';
 import '../../data/card_repository.dart';
 import '../../domain/loyalty_card.dart';
+import '../info/info_page.dart';
 import 'card_edit_page.dart';
 import 'card_show_page.dart';
 import 'scan_page.dart';
@@ -63,7 +64,18 @@ class _CardsPageState extends State<CardsPage> {
           .where((c) => c.name.toLowerCase().contains(query))
           .toList();
       return Scaffold(
-        appBar: AppBar(title: const Text('Le mie tessere')),
+        appBar: AppBar(
+          title: const Text('Le mie tessere'),
+          actions: [
+            IconButton(
+              onPressed: () => Navigator.of(
+                context,
+              ).push<void>(MaterialPageRoute(builder: (_) => const InfoPage())),
+              tooltip: 'Info',
+              icon: const Icon(Icons.info_outline),
+            ),
+          ],
+        ),
         floatingActionButton: FloatingActionButton.extended(
           onPressed: _add,
           icon: const Icon(Icons.add),
